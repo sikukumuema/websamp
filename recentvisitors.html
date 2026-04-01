@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Recent Visitors</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f6f9;
+}
+
+.sidebar {
+    width: 200px;
+    height: 100vh;
+    background: #2c3e50;
+    position: fixed;
+    color: white;
+}
+
+.sidebar h2 {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 15px;
+    cursor: pointer;
+}
+
+.sidebar ul li:hover {
+    background: #1abc9c;
+}
+
+.main {
+    margin-left: 200px;
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+table th, table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>VMS</h2>
+    <ul>
+        <li onclick="goTo('dashboard.html')">Dashboard</li>
+        <li onclick="goTo('checkin.html')">Check-In</li>
+        <li onclick="goTo('checkout.html')">Check-Out</li>
+        <li onclick="goTo('visitors.html')">Visitors</li>
+        <li onclick="goTo('reports.html')">Reports</li>
+        <li class="active">Recent Visitors</li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+    <h1>Recent Visitors</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>ID</th>
+                <th>Phone</th>
+                <th>Person To Visit</th>
+                <th>Purpose</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="recentTable"></tbody>
+    </table>
+</div>
+
+<script>
+
+// Navigation
+function goTo(page){
+    window.location.href = page;
+}
+
+// Get visitors from localStorage
+let visitors = JSON.parse(localStorage.getItem("visitors")) || [];
+
+// Get last 5 visitors
+let recentVisitors = visitors.slice(-5).reverse();
+
+// Display in table
+let table = document.getElementById("recentTable");
+
+recentVisitors.forEach(v => {
+    table.innerHTML += `
+    <tr>
+        <td>${v.name}</td>
+        <td>${v.id}</td>
+        <td>${v.phone}</td>
+        <td>${v.person}</td>
+        <td>${v.purpose}</td>
+        <td>${v.status}</td>
+    </tr>`;
+});
+
+</script>
+
+</body>
+</html>

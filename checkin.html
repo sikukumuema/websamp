@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Visitor Check In</title>
+<link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<h2>Office Visitor Check-In</h2>
+
+<form onsubmit="saveVisitor(event)">
+
+<label>Name:</label><br>
+<input type="text" id="name" required><br><br>
+
+<label>Phone:</label><br>
+<input type="text" id="phone"><br><br>
+
+<label>ID number:</label><br>
+<input type="text" id="idnum"><br><br>
+
+<label>Person To Visit:</label><br>
+<input type="text" id="person"><br><br>
+
+<label>Purpose:</label><br>
+<input type="text" id="purpose"><br><br>
+
+<button type="submit">Check In</button>
+</form>
+
+<br>
+<a href="dashboard.html">Back Home</a>
+
+<script>
+function saveVisitor(e) {
+    e.preventDefault();
+
+    let visitor = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        id: document.getElementById("idnum").value,
+        person: document.getElementById("person").value,
+        purpose: document.getElementById("purpose").value,
+        status: "Checked In"
+    };
+
+    let visitors = JSON.parse(localStorage.getItem("visitors")) || [];
+    visitors.push(visitor);
+
+    localStorage.setItem("visitors", JSON.stringify(visitors));
+
+    alert("Visitor Checked In Successfully!");
+
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

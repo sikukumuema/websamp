@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Visitors</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f6f9;
+}
+
+.sidebar {
+    width: 200px;
+    height: 100vh;
+    background: #2c3e50;
+    position: fixed;
+    color: white;
+}
+
+.sidebar h2 {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 15px;
+    cursor: pointer;
+}
+
+.sidebar ul li:hover {
+    background: #1abc9c;
+}
+
+.main {
+    margin-left: 200px;
+    padding: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 300px;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 6px 10px;
+    cursor: pointer;
+    border: none;
+    color: white;
+}
+
+.checkout {
+    background: #e74c3c;
+}
+
+.delete {
+    background: #555;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+table th, table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>VMS</h2>
+    <ul>
+        <li onclick="goTo('dashboard.html')">Dashboard</li>
+        <li onclick="goTo('checkin.html')">Check-In</li>
+        <li onclick="goTo('checkout.html')">Check-Out</li>
+        <li class="active">Visitors</li>
+        <li onclick="goTo('reports.html')">Reports</li>
+    </ul>
+</div>
+
+<!-- Main -->
+<div class="main">
+    <h1>All Visitors</h1>
+
+    <!-- Search -->
+    <input type="text" id="search" placeholder="Search visitor..." onkeyup="searchVisitor()">
+
+    <!-- Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>ID</th>
+                <th>Phone</th>
+                <th>Purpose</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="visitorTable"></tbody>
+    </table>
+</div>
+
+<script>
+
+// Navigation
+function goTo(page){
+    window.location.href = page;
+}
+
+// Load visitors
+let visitors = JSON.parse(localStorage.getItem("visitors")) || [];
+
+function loadVisitors(data){
+    let table = document.getElementById("visitorTable");
+    table.innerHTML = "";
+
+    data.forEach((v, index) => {
+        table.innerHTML += `
+        <tr>
+            <td>${v.name}</td>
+            <td>${v.id}</td>
+            <td>${v.phone}</td>
+            <td>${v.purpose}</td>
+            <td>${v.status}</td>
+            <td>
+                ${v.status === "Checked In" ? 
+                `<button class="checkout" onclick="checkout(${index})">Checkout</button>` 
+                : ""}
+                <button class="delete" onclick="deleteVisitor(${index})">Delete</button>
+            </td>
+        </tr>`;
+    });
+}
+
+// Checkout function
+function checkout(index){
+    visitors[index].status = "Checked Out";
+    localStorage.setItem("visitors", JSON.stringify(visitors));
+    loadVisitors(visitors);
+}
+
+// Delete function
+function deleteVisitor(index){
+    if(confirm("Delete this visitor?")){
+        visitors.splice(index, 1);
+        localStorage.setItem("visitors", JSON.stringify(visitors));
+        loadVisitors(visitors);
+    }
+}
+
+// Search function
+function searchVisitor(){
+    let search = document.getElementById("search").value.toLowerCase();
+
+    let filtered = visitors.filter(v => 
+        v.name.toLowerCase().includes(search)
+    );
+
+    loadVisitors(filtered);
+}
+
+// Initial load
+loadVisitors(visitors);
+
+</script>
+
+</body>
+</html>

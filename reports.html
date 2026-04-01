@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Visitor Reports</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f6f9;
+}
+
+.sidebar {
+    width: 200px;
+    height: 100vh;
+    background: #2c3e50;
+    position: fixed;
+    color: white;
+}
+
+.sidebar h2 {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 15px;
+    cursor: pointer;
+}
+
+.sidebar ul li:hover {
+    background: #1abc9c;
+}
+
+.main {
+    margin-left: 200px;
+    padding: 20px;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    flex: 1;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.filters {
+    margin: 20px 0;
+}
+
+input, select {
+    padding: 10px;
+    margin-right: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    cursor: pointer;
+    background: #1abc9c;
+    border: none;
+    color: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+table th, table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>VMS</h2>
+    <ul>
+        <li onclick="goTo('dashboard.html')">Dashboard</li>
+        <li onclick="goTo('checkin.html')">Check-In</li>
+        <li onclick="goTo('checkout.html')">Check-Out</li>
+        <li onclick="goTo('visitors.html')">Visitors</li>
+        <li class="active">Reports</li>
+    </ul>
+</div>
+
+<div class="main">
+    <h1>Visitor Reports</h1>
+
+    <!-- Stats -->
+    <div class="cards">
+        <div class="card">
+            <h3 id="total">0</h3>
+            <p>Total Visitors</p>
+        </div>
+        <div class="card">
+            <h3 id="in">0</h3>
+            <p>Checked In</p>
+        </div>
+        <div class="card">
+            <h3 id="out">0</h3>
+            <p>Checked Out</p>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+        <input type="text" id="search" placeholder="Search name">
+        <input type="date" id="date">
+        <button onclick="filterData()">Filter</button>
+        <button onclick="printReport()">Print</button>
+    </div>
+
+    <!-- Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>ID</th>
+                <th>Purpose</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="reportTable"></tbody>
+    </table>
+</div>
+
+<script>
+// Navigation
+function goTo(page){
+    window.location.href = page;
+}
+
+// Sample Data (Replace with backend later)
+let visitors = [
+    {name:"John Doe", id:"12345", purpose:"Meeting", date:"2026-03-30", status:"Checked In"},
+    {name:"Jane Smith", id:"67890", purpose:"Delivery", date:"2026-03-29", status:"Checked Out"},
+    {name:"Ali Khan", id:"54321", purpose:"Interview", date:"2026-03-30", status:"Checked In"}
+];
+
+// Load Table
+function loadTable(data){
+    let table = document.getElementById("reportTable");
+    table.innerHTML = "";
+
+    data.forEach(v => {
+        table.innerHTML += `
+        <tr>
+            <td>${v.name}</td>
+            <td>${v.id}</td>
+            <td>${v.purpose}</td>
+            <td>${v.date}</td>
+            <td>${v.status}</td>
+        </tr>`;
+    });
+
+    document.getElementById("total").innerText = data.length;
+    document.getElementById("in").innerText = data.filter(v=>v.status==="Checked In").length;
+    document.getElementById("out").innerText = data.filter(v=>v.status==="Checked Out").length;
+}
+
+// Filter
+function filterData(){
+    let search = document.getElementById("search").value.toLowerCase();
+    let date = document.getElementById("date").value;
+
+    let filtered = visitors.filter(v => {
+        return (
+            v.name.toLowerCase().includes(search) &&
+            (date === "" || v.date === date)
+        );
+    });
+
+    loadTable(filtered);
+}
+
+// Print
+function printReport(){
+    window.print();
+}
+
+// Init
+loadTable(visitors);
+</script>
+
+</body>
+</html>

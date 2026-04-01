@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Visitor Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>VMS</h2>
+    <ul>
+        <li class="active">Dashboard</li>
+        <li><a href="checkin.html">Check-In</a></li>
+        <li><a href="visitors.html">Visitors</a></li>
+        <li><a href="recentvisitors.html">Recent Visitors</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="checkout.html">Check-Out</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="header">
+        <h1>Visitor Dashboard</h1>
+    </div>
+
+    <!-- Stats -->
+    <div class="cards">
+        <div class="card">
+            <h3 id="totalVisitors">0</h3>
+            <p>Total Visitors</p>
+        </div>
+        <div class="card">
+            <h3 id="checkedIn">0</h3>
+            <p>Checked In</p>
+        </div>
+        <div class="card">
+            <h3 id="checkedOut">0</h3>
+            <p>Checked Out</p>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-section">
+        <h2>Recent Visitors</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>ID</th>
+                    <th>Purpose</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="visitorTable">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+let visitors = JSON.parse(localStorage.getItem("visitors")) || [];
+
+// Reference table
+const table = document.getElementById("visitorTable");
+
+// Clear table
+table.innerHTML = "";
+
+// Show ONLY recent visitors (last 5)
+let recentVisitors = visitors.slice(-5).reverse();
+
+// Populate table
+recentVisitors.forEach(v => {
+    const row = `
+    <tr>
+        <td>${v.name}</td>
+        <td>${v.id}</td>
+        <td>${v.purpose}</td>
+        <td>${v.status}</td>
+    </tr>`;
+    table.innerHTML += row;
+});
+
+// ✅ UPDATE TILES BASED ON REAL DATA
+
+// Total visitors
+document.getElementById("totalVisitors").innerText = visitors.length;
+
+// Checked In
+document.getElementById("checkedIn").innerText =
+    visitors.filter(v => v.status === "Checked In").length;
+
+// Checked Out
+document.getElementById("checkedOut").innerText =
+    visitors.filter(v => v.status === "Checked Out").length;
+
+// Populate table
+const table = document.getElementById("visitorTable");
+
+visitors.forEach(v => {
+    const row = `<tr>
+        <td>${v.name}</td>
+        <td>${v.id}</td>
+        <td>${v.purpose}</td>
+        <td>${v.status}</td>
+    </tr>`;
+    table.innerHTML += row;
+});
+
+// Stats
+document.getElementById("totalVisitors").innerText = visitors.length;
+document.getElementById("checkedIn").innerText =
+    visitors.filter(v => v.status === "Checked In").length;
+document.getElementById("checkedOut").innerText =
+    visitors.filter(v => v.status === "Checked Out").length;
+</script>
+
+</body>
+</html>
